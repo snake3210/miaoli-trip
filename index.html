@@ -76,6 +76,12 @@
       .card{border:1px solid #ddd; background:#fff; color:#000}
       a{color:#000; text-decoration:none}
     }
+    .form{background:#0f1a36;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-top:10px}
+    .field{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin:8px 0}
+    .field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0b142a;color:#eaf2ff}
+    .field textarea{min-height:70px;resize:vertical}
+    .form .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+    @media (max-width:720px){.field{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -97,27 +103,67 @@
         <span class="pill">建議交通：自駕</span>
         <span class="pill">時區：台灣（UTC+8）</span>
       </div>
-      <div class="toolbar">
-        <a class="btn" id="addAllGCal" href="#">📅 加入整趟行程到 Google 行事曆</a>
-        <a class="btn secondary" id="downloadAllICS" href="#">🗓️ 下載整趟行程 ICS</a>
-        <a class="btn secondary" id="printPage" href="#">🖨️ 下載 PDF（列印本頁）</a>
-      </div>
-    </section>
-
+      
     <section class="wrap" style="margin-top:-18px">
       <p style="margin:6px 0 0;color:#9fb3e0;font-size:13px">※ 本頁使用線上圖片連結，<strong>單一 HTML 下載也能看到照片</strong>（無需額外圖片檔；實景以現場為準）。</p>
     </section>
-
+    <section class="section" id="custom">
+      <h2>使用者自訂活動</h2>
+      <p class="desc">現場臨時加點嗎？在這裡新增，會自動出現在 Day 1 / Day 2 時間軸；也能一鍵加到行事曆或下載 ICS。資料只存 <strong>本機</strong>（localStorage），不會上傳。</p>
+      <form id="customForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="cf-day">指定天</label>
+          <select id="cf-day" required>
+            <option value="d1">Day 1（2025-08-17）</option>
+            <option value="d2">Day 2（2025-08-18）</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="cf-start">開始時間</label>
+            <input id="cf-start" type="datetime-local" required value="2025-08-17T10:00">
+          </div>
+          <div class="field">
+            <label for="cf-end">結束時間</label>
+            <input id="cf-end" type="datetime-local" required value="2025-08-17T11:00">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-title">標題</label>
+          <input id="cf-title" type="text" placeholder="例如：下午茶｜秘境咖啡" required>
+        </div>
+        <div class="field">
+          <label for="cf-location">地點</label>
+          <input id="cf-location" type="text" placeholder="例如：xx 咖啡（或地址）">
+        </div>
+        <div class="field">
+          <label for="cf-map">地圖連結</label>
+          <input id="cf-map" type="url" placeholder="https://maps.app.goo.gl/...">
+        </div>
+        <div class="field">
+          <label for="cf-img">圖片 URL</label>
+          <input id="cf-img" type="url" placeholder="可放 Google Drive 直連（uc?export=view&id=...）">
+        </div>
+        <div class="field">
+          <label for="cf-desc">補充說明</label>
+          <textarea id="cf-desc" placeholder="行程重點、價格區間、注意事項..."></textarea>
+        </div>
+        <div class="buttons">
+          <button class="btn" type="submit">➕ 新增到時間軸</button>
+          <button class="btn secondary" type="reset">清除</button>
+        </div>
+      </form>
+    </section>
     <section id="d1" class="section">
       <h2><span class="daytag">DAY 1｜8/17（週日）</span> 放鬆步調 × 手作體驗</h2>
       <div class="timeline">
         <div class="tl-item card">
           <div class="dot" style="top:22px"></div>
           <div class="time">11:00 抵達建議 ｜ 11:30 入場</div>
-          <div class="title">雲也居</div>
+          
           <figure style="margin:10px 0 0">
-            <img src="https://drive.google.com/uc?export=view&id=1u8k6WmwJjhaLk0kGDhuk8cTOkq7mphnL" alt="雲也居 山景意境照" style="width:100%;border-radius:12px;display:block">
-            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">示意照（Google Drive）</figcaption>
+            <img src="https://maps.app.goo.gl/3dv1Ksoe1CkUoPCB9" alt="雲也居 山景意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（山景/園區氛圍）</figcaption>
           </figure>
           <ul class="desc" style="margin-top:10px">
             <li><strong>參考價位：</strong>餐點約 250–500 元起；實際以店家現場/菜單為準。</li>
@@ -137,10 +183,10 @@
         <div class="tl-item card">
           <div class="dot" style="top:22px"></div>
           <div class="time">14:00 開始</div>
-          <div class="title">卓也小屋｜手作課程（先做植栽）</div>
+          
           <figure style="margin:10px 0 0">
-            <img src="https://drive.google.com/uc?export=view&id=1800lL95CuQGKbhVPrL_eD4XRjKFDQ3sE" alt="卓也小屋 植栽手作意境照" style="width:100%;border-radius:12px;display:block">
-            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">示意照（Google Drive）</figcaption>
+            <img src="" alt="卓也小屋 植栽手作意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（植栽手作/木桌材料）</figcaption>
           </figure>
           <ul class="desc" style="margin-top:10px">
             <li><strong>參考價位：</strong>常見 300–800 元/人，依課程內容與材料而異。</li>
@@ -186,10 +232,10 @@
         <div class="tl-item card">
           <div class="dot" style="top:22px"></div>
           <div class="time">10:50 報到 ｜ 11:20–12:30 體驗</div>
-          <div class="title">勝興車站 A 路線｜鐵道自行車</div>
+          
           <figure style="margin:10px 0 0">
-            <img src="https://drive.google.com/uc?export=view&id=1BMPPsaqFlg-du4Zpe1zj692-zBkiHJf5" alt="鐵道自行車 路線意境照" style="width:100%;border-radius:12px;display:block">
-            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">示意照（Google Drive）</figcaption>
+            <img src="" alt="鐵道自行車 路線意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（鐵道/隧道/綠意）</figcaption>
           </figure>
           <ul class="desc" style="margin-top:10px">
             <li><strong>參考價位：</strong>多為每車 2–4 人計價，約 300–400 元/人；以現場公告為準。</li>
@@ -209,10 +255,10 @@
         <div class="tl-item card">
           <div class="dot" style="top:22px"></div>
           <div class="time">13:00 用餐</div>
-          <div class="title">青松自在（騎完就去吃）</div>
+          
           <figure style="margin:10px 0 0">
-            <img src="https://drive.google.com/uc?export=view&id=1GrpWG678nGXsawCm-6IN-8wr9aj5TqWF" alt="青松自在 餐廳意境照" style="width:100%;border-radius:12px;display:block">
-            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">示意照（Google Drive）</figcaption>
+            <img src="" alt="青松自在 餐廳意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（木質系餐廳/窗邊座位）</figcaption>
           </figure>
           <ul class="desc" style="margin-top:10px">
             <li><strong>參考價位：</strong>單點約 200–400 元、套餐約 300–600 元；實際以菜單為準。</li>
@@ -396,7 +442,7 @@
       const stamp = toICSUTC(new Date());
       evts.forEach(e=>{
         lines.push('BEGIN:VEVENT');
-        lines.push(`UID:${(typeof crypto!=="undefined" && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).slice(2)}@miaoli-trip`);
+        lines.push(`UID:${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}@miaoli-trip`);
         lines.push(`DTSTAMP:${stamp}`);
         lines.push(`DTSTART:${toICSUTC(e.start)}`);
         lines.push(`DTEND:${toICSUTC(e.end)}`);
@@ -418,23 +464,21 @@
       setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
     }
 
-    // 個別事件按鈕
-    document.querySelectorAll('[data-gcal]').forEach(btn=>{
-      btn.addEventListener('click', e=>{
-        e.preventDefault();
-        const key = btn.getAttribute('data-gcal');
-        const url = gcalUrl(events[key]);
-        window.open(url, '_blank');
-      });
+    // 事件按鈕（委派，動態/靜態都支援）
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-gcal], [data-ics]');
+      if(!btn) return;
+      e.preventDefault();
+      const key = btn.getAttribute('data-gcal') || btn.getAttribute('data-ics');
+      const ev = events[key];
+      if(!ev){ console.warn('找不到事件：', key); return; }
+      if(btn.hasAttribute('data-gcal')){
+        window.open(gcalUrl(ev), '_blank');
+      }else{
+        download(`${key}.ics`, icsFor([ev]));
+      }
     });
-    document.querySelectorAll('[data-ics]').forEach(btn=>{
-      btn.addEventListener('click', e=>{
-        e.preventDefault();
-        const key = btn.getAttribute('data-ics');
-        const eobj = events[key];
-        download(`${key}.ics`, icsFor([eobj]));
-      });
-    });
+
 
     // 整趟行程
     document.getElementById('addAllGCal').addEventListener('click', e=>{
@@ -454,6 +498,110 @@
       e.preventDefault();
       window.print();
     });
+    
+    // ===== 使用者自訂活動：渲染、儲存、載入 =====
+    const customKey = 'customEventsV1';
+    
+    function createId(){
+      return 'c_' + Math.random().toString(36).slice(2,10);
+    }
+    
+    function appendCardToTimeline(day, key, data){
+      const tl = document.querySelector(day === 'd1' ? '#d1 .timeline' : '#d2 .timeline');
+      if(!tl) return;
+      const timeLabel = formatTimeRange(data.start, data.end);
+      const imgHTML = data.img ? `<figure style="margin:10px 0 0">
+            <img loading="lazy" src="${data.img}" alt="${escapeHtml(data.title)}" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">自訂活動示意</figcaption>
+          </figure>` : '';
+      const descHTML = data.details ? `<ul class="desc" style="margin-top:10px"><li>${escapeHtml(data.details)}</li></ul>` : '';
+      const card = document.createElement('div');
+      card.className = 'tl-item card';
+      card.innerHTML = `
+        <div class="dot" style="top:22px"></div>
+        <div class="time">${timeLabel}</div>
+        <div class="title">${escapeHtml(data.title)}</div>
+        ${imgHTML}
+        ${descHTML}
+        <div class="meta">
+          <span class="chip">自訂</span>
+        </div>
+        <div class="buttons">
+          ${data.url ? `<a class="btn" target="_blank" href="${data.url}">🗺️ 地圖 / 導航</a>` : ''}
+          <a class="btn" data-gcal="${key}" href="#">📅 加到 Google</a>
+          <a class="btn secondary" data-ics="${key}" href="#">🗓️ 下載 ICS</a>
+        </div>`;
+      tl.appendChild(card);
+    }
+    
+    function escapeHtml(s){
+      return String(s||'').replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    }
+    
+    function formatTimeRange(start, end){
+      const s = new Date(start); const e = new Date(end);
+      const pad = n=>String(n).padStart(2,'0');
+      const sameDay = s.toDateString() === e.toDateString();
+      const sStr = `${pad(s.getHours())}:${pad(s.getMinutes())}`;
+      const eStr = `${pad(e.getHours())}:${pad(e.getMinutes())}`;
+      return sameDay ? `${sStr} – ${eStr}` : `${s.toLocaleDateString()} ${sStr} – ${e.toLocaleDateString()} ${eStr}`;
+    }
+    
+    function saveCustomList(list){
+      localStorage.setItem(customKey, JSON.stringify(list));
+    }
+    function loadCustomList(){
+      try{ return JSON.parse(localStorage.getItem(customKey) || '[]'); }catch{ return []; }
+    }
+    
+    function upsertEvent(key, data){ events[key] = data; }
+    
+    function renderAllCustom(){
+      const list = loadCustomList();
+      list.forEach(item=>{
+        upsertEvent(item.key, item.data);
+        appendCardToTimeline(item.day, item.key, item.data);
+      });
+    }
+    
+    document.getElementById('customForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const day = document.getElementById('cf-day').value;   
+      const start = document.getElementById('cf-start').value; 
+      const end = document.getElementById('cf-end').value; 
+      const title = document.getElementById('cf-title').value.trim();
+      const locationTxt = document.getElementById('cf-location').value.trim();
+      const url = document.getElementById('cf-map').value.trim();
+      const img = document.getElementById('cf-img').value.trim();
+      const details = document.getElementById('cf-desc').value.trim();
+    
+      if(!title){ alert('請輸入標題'); return; }
+      if(!start || !end){ alert('請輸入開始/結束時間'); return; }
+    
+      const key = createId();
+      const data = { title, start, end, location: locationTxt || title, url, details, img };
+    
+      // 寫入全域 events，供 ICS/Google 使用
+      upsertEvent(key, data);
+      // 插到畫面
+      appendCardToTimeline(day, key, data);
+      // 存 localStorage
+      const list = loadCustomList();
+      list.push({day, key, data});
+      saveCustomList(list);
+    
+      // 清掉標題與說明，時間往後一小時方便連續新增
+      const s = new Date(start); const e2 = new Date(end);
+      s.setHours(s.getHours()+1); e2.setHours(e2.getHours()+1);
+      document.getElementById('cf-title').value='';
+      document.getElementById('cf-desc').value='';
+      document.getElementById('cf-start').value = s.toISOString().slice(0,16);
+      document.getElementById('cf-end').value = e2.toISOString().slice(0,16);
+    });
+    
+    // 初始渲染自訂活動
+    renderAllCustom();
+
   </script>
 </body>
 </html>
