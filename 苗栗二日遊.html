@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>苗栗兩日遊｜一頁式精華介紹</title>
+  <meta name="description" content="8/17–8/18 苗栗兩日遊行程：雲也居、卓也小屋手作課程、勝興鐵道自行車A路線、青松自在。時間表、亮點、攜帶清單、地圖連結、交通提醒、行事曆與PDF下載。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;          /* 夜藍 */
+      --fg: #eaf2ff;          /* 淡白藍 */
+      --sub:#a5b4fc;          /* 柔紫 */
+      --accent:#22d3ee;       /* 青色點綴 */
+      --card:#101633;         /* 卡片底 */
+      --card2:#0e142b;        /* 次卡片 */
+      --muted:#91a4d4;        /* 次文字 */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:'Noto Sans TC', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: radial-gradient(1200px 600px at 80% -10%, #1a2044 0%, transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, #0e2a3d 0%, transparent 60%),
+                  linear-gradient(180deg, #091225 0%, #070c19 100%);
+      color:var(--fg);
+      line-height:1.65;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(7,12,25,.9), rgba(7,12,25,.6));
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+    .nav{display:flex; align-items:center; gap:16px; padding:14px 0}
+    .nav .brand{font-weight:800; letter-spacing:.5px}
+    .nav .spacer{flex:1}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#0f1a36; border:1px solid rgba(255,255,255,.07); color:var(--muted); font-size:13px}
+    .hero{padding:56px 0 16px}
+    h1{font-size:clamp(28px, 3.6vw, 44px); margin:0 0 10px; letter-spacing:.5px}
+    .lead{color:#d6e2ff; font-size:18px; opacity:.9}
+    .grid{display:grid; gap:16px}
+    .timeline{position:relative; margin:34px 0 10px}
+    .timeline:before{content:''; position:absolute; left:18px; top:0; bottom:0; width:2px; background:linear-gradient(180deg, #4764ff55, #22d3ee55)}
+    .card{background:linear-gradient(180deg, var(--card), var(--card2)); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px}
+    .time{display:flex; align-items:center; gap:10px; color:var(--sub); font-weight:700}
+    .title{font-size:20px; font-weight:700; margin:4px 0 2px}
+    .desc{color:#cbd5ff; font-size:15px}
+    .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+    .dot{position:absolute; left:12px; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+    .tl-item{position:relative; padding-left:44px;}
+    .tl-item+.tl-item{margin-top:14px}
+    .buttons{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; background:#0f243a; color:#e9f2ff; border:1px solid rgba(255,255,255,.08); font-weight:600}
+    .btn:hover{filter:brightness(1.08)}
+    .btn.secondary{background:#0b1f2e}
+    .section{margin:32px 0}
+    h2{margin:0 0 10px; font-size:22px}
+    .tips{display:flex; flex-wrap:wrap; gap:10px}
+    .tip{background:#0f1a36; border:1px solid rgba(255,255,255,.07); color:#cfe1ff; padding:10px 12px; border-radius:12px; font-size:14px}
+    footer{color:#9fb3e0; font-size:13px; padding:30px 0 60px}
+    .daytag{font-weight:800; color:#a5b4fc}
+    .pill{padding:6px 10px; border-radius:999px; background:#0f1a36; border:1px solid rgba(255,255,255,.07)}
+    .two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    @media (max-width:860px){ .two{grid-template-columns:1fr} }
+    /* 工具列 & 列印 */
+    .toolbar{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0}
+    @media print{
+      header, .toolbar a[href^='https://'], .buttons a[href^='https://']{display:none !important}
+      body{background:#fff; color:#000}
+      .card{border:1px solid #ddd; background:#fff; color:#000}
+      a{color:#000; text-decoration:none}
+    }
+    .form{background:#0f1a36;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-top:10px}
+    .field{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin:8px 0}
+    .field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0b142a;color:#eaf2ff}
+    .field textarea{min-height:70px;resize:vertical}
+    .form .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+    @media (max-width:720px){.field{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">苗栗兩日遊 · 8/17–8/18</div>
+      <div class="spacer"></div>
+      <a class="chip" href="#d1">Day 1</a>
+      <a class="chip" href="#d2">Day 2</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>兩天一夜 · 精華行程總覽</h1>
+      <p class="lead">以「悠閒、手作、鐵道風景、美食收尾」為主軸，節奏剛剛好。每個點附上重點提醒、地圖與到場建議時間，帶著走就能玩。</p>
+      <div class="meta" style="margin-top:12px">
+        <span class="pill">集合地點：各行程現場</span>
+        <span class="pill">建議交通：自駕</span>
+        <span class="pill">時區：台灣（UTC+8）</span>
+      </div>
+      
+    <section class="wrap" style="margin-top:-18px">
+      <p style="margin:6px 0 0;color:#9fb3e0;font-size:13px">※ 本頁使用線上圖片連結，<strong>單一 HTML 下載也能看到照片</strong>（無需額外圖片檔；實景以現場為準）。</p>
+    </section>
+    <section class="section" id="custom">
+      <h2>使用者自訂活動</h2>
+      <p class="desc">現場臨時加點嗎？在這裡新增，會自動出現在 Day 1 / Day 2 時間軸；也能一鍵加到行事曆或下載 ICS。資料只存 <strong>本機</strong>（localStorage），不會上傳。</p>
+      <form id="customForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="cf-day">指定天</label>
+          <select id="cf-day" required>
+            <option value="d1">Day 1（2025-08-17）</option>
+            <option value="d2">Day 2（2025-08-18）</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="cf-start">開始時間</label>
+            <input id="cf-start" type="datetime-local" required value="2025-08-17T10:00">
+          </div>
+          <div class="field">
+            <label for="cf-end">結束時間</label>
+            <input id="cf-end" type="datetime-local" required value="2025-08-17T11:00">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-title">標題</label>
+          <input id="cf-title" type="text" placeholder="例如：下午茶｜秘境咖啡" required>
+        </div>
+        <div class="field">
+          <label for="cf-location">地點</label>
+          <input id="cf-location" type="text" placeholder="例如：xx 咖啡（或地址）">
+        </div>
+        <div class="field">
+          <label for="cf-map">地圖連結</label>
+          <input id="cf-map" type="url" placeholder="https://maps.app.goo.gl/...">
+        </div>
+        <div class="field">
+          <label for="cf-img">圖片 URL</label>
+          <input id="cf-img" type="url" placeholder="可放 Google Drive 直連（uc?export=view&id=...）">
+        </div>
+        <div class="field">
+          <label for="cf-desc">補充說明</label>
+          <textarea id="cf-desc" placeholder="行程重點、價格區間、注意事項..."></textarea>
+        </div>
+        <div class="buttons">
+          <button class="btn" type="submit">➕ 新增到時間軸</button>
+          <button class="btn secondary" type="reset">清除</button>
+        </div>
+      </form>
+    </section>
+    <section id="d1" class="section">
+      <h2><span class="daytag">DAY 1｜8/17（週日）</span> 放鬆步調 × 手作體驗</h2>
+      <div class="timeline">
+        <div class="tl-item card">
+          <div class="dot" style="top:22px"></div>
+          <div class="time">11:00 抵達建議 ｜ 11:30 入場</div>
+          
+          <figure style="margin:10px 0 0">
+            <img src="https://maps.app.goo.gl/3dv1Ksoe1CkUoPCB9" alt="雲也居 山景意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（山景/園區氛圍）</figcaption>
+          </figure>
+          <ul class="desc" style="margin-top:10px">
+            <li><strong>參考價位：</strong>餐點約 250–500 元起；實際以店家現場/菜單為準。</li>
+            <li><strong>亮點評論：</strong>視野遼闊、風景好拍，適合慢步放鬆，親子友善。</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">輕鬆散步</span>
+            <span class="chip">拍照好景</span>
+          </div>
+          <div class="buttons">
+            <a class="btn" target="_blank" href="https://maps.app.goo.gl/yTURKt4jNVCMydYC9" aria-label="開啟雲也居地圖">🗺️ 地圖 / 導航</a>
+            <a class="btn" data-gcal="yunyeju" href="#">📅 加到 Google</a>
+            <a class="btn secondary" data-ics="yunyeju" href="#">🗓️ 下載 ICS</a>
+          </div>
+        </div>
+
+        <div class="tl-item card">
+          <div class="dot" style="top:22px"></div>
+          <div class="time">14:00 開始</div>
+          
+          <figure style="margin:10px 0 0">
+            <img src="" alt="卓也小屋 植栽手作意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（植栽手作/木桌材料）</figcaption>
+          </figure>
+          <ul class="desc" style="margin-top:10px">
+            <li><strong>參考價位：</strong>常見 300–800 元/人，依課程內容與材料而異。</li>
+            <li><strong>亮點評論：</strong>操作友善、成品好帶走；園區動線舒適，適合散策。</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">親子友善</span>
+            <span class="chip">手作體驗</span>
+          </div>
+          <div class="buttons">
+            <a class="btn" target="_blank" href="https://maps.app.goo.gl/G8JSwiNhw5uBDiHv7" aria-label="開啟卓也小屋地圖">🗺️ 地圖 / 導航</a>
+            <a class="btn" data-gcal="zuoye" href="#">📅 加到 Google</a>
+            <a class="btn secondary" data-ics="zuoye" href="#">🗓️ 下載 ICS</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <strong>當日貼心提醒</strong>
+          <ul>
+            <li>中午時段日照強，記得防曬與補水。</li>
+            <li>手作課程請提前 10–15 分鐘報到。</li>
+            <li>若遇午後雷陣雨，外套/雨具可派上用場。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>建議攜帶</strong>
+          <div class="tips" style="margin-top:8px">
+            <span class="tip">防曬/遮陽帽</span>
+            <span class="tip">輕便雨具</span>
+            <span class="tip">行動電源</span>
+            <span class="tip">面紙/濕紙巾</span>
+            <span class="tip">少量現金</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="d2" class="section">
+      <h2><span class="daytag">DAY 2｜8/18（週一）</span> 鐵道綠廊 × 風味午餐</h2>
+      <div class="timeline">
+        <div class="tl-item card">
+          <div class="dot" style="top:22px"></div>
+          <div class="time">10:50 報到 ｜ 11:20–12:30 體驗</div>
+          
+          <figure style="margin:10px 0 0">
+            <img src="" alt="鐵道自行車 路線意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（鐵道/隧道/綠意）</figcaption>
+          </figure>
+          <ul class="desc" style="margin-top:10px">
+            <li><strong>參考價位：</strong>多為每車 2–4 人計價，約 300–400 元/人；以現場公告為準。</li>
+            <li><strong>亮點評論：</strong>隧道光影＋綠廊很上相；體驗節奏穩、注意車距與煞車。</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">安全第一</span>
+            <span class="chip">沿途好景</span>
+          </div>
+          <div class="buttons">
+            <a class="btn" target="_blank" href="https://maps.app.goo.gl/6RV24sLnKjCf3b67A" aria-label="開啟勝興車站地圖">🗺️ 地圖 / 導航</a>
+            <a class="btn" data-gcal="railbike" href="#">📅 加到 Google</a>
+            <a class="btn secondary" data-ics="railbike" href="#">🗓️ 下載 ICS</a>
+          </div>
+        </div>
+
+        <div class="tl-item card">
+          <div class="dot" style="top:22px"></div>
+          <div class="time">13:00 用餐</div>
+          
+          <figure style="margin:10px 0 0">
+            <img src="" alt="青松自在 餐廳意境照" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">意境示意圖（木質系餐廳/窗邊座位）</figcaption>
+          </figure>
+          <ul class="desc" style="margin-top:10px">
+            <li><strong>參考價位：</strong>單點約 200–400 元、套餐約 300–600 元；實際以菜單為準。</li>
+            <li><strong>亮點評論：</strong>環境舒適、適合休息聊天，尖峰時段建議先訂位。</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">放鬆聊天</span>
+            <span class="chip">舒適用餐</span>
+          </div>
+          <div class="buttons">
+            <a class="btn" target="_blank" href="https://maps.app.goo.gl/5GkjQrDC3bycsxvw6" aria-label="開啟青松自在地圖">🗺️ 地圖 / 導航</a>
+            <a class="btn" data-gcal="qingsong" href="#">📅 加到 Google</a>
+            <a class="btn secondary" data-ics="qingsong" href="#">🗓️ 下載 ICS</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <strong>鐵道自行車小叮嚀</strong>
+          <ul>
+            <li>穿著可運動的鞋與服裝，長髮可綁起避免捲入。</li>
+            <li>沿途多景點，建議將手機繫掛掛繩避免滑落。</li>
+            <li>請配合工作人員指示與場站時間。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>拍照/打卡建議</strong>
+          <ul>
+            <li>Day 1：雲也居園區角落、手作完成品合照。</li>
+            <li>Day 2：隧道出入口光影、車站月台留念。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>交通移動小提醒</h2>
+      <div class="card">
+        <ul>
+          <li>各點之間預留 <strong>20–40 分鐘</strong> 機動緩衝（停車、步行、取票）。</li>
+          <li>國道與台13線可能有午後車潮，<strong>提前出發 10–15 分鐘</strong> 比較安心。</li>
+          <li>山區午後易有陣雨，若遇雨勢大可先以室內區域（手作、餐廳）調整順序。</li>
+          <li>導航建議設定為「<em>先停車場</em>」再步行入園，避免臨停找路壓力。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>快速連結</h2>
+      <div class="grid two">
+        <a class="card" target="_blank" href="https://maps.app.goo.gl/yTURKt4jNVCMydYC9">
+          <div class="title">雲也居｜Google 地圖</div>
+          <div class="desc">導航、評價、即時路況</div>
+        </a>
+        <a class="card" target="_blank" href="https://maps.app.goo.gl/G8JSwiNhw5uBDiHv7">
+          <div class="title">卓也小屋｜Google 地圖</div>
+          <div class="desc">課程地點、園區資訊</div>
+        </a>
+        <a class="card" target="_blank" href="https://maps.app.goo.gl/6RV24sLnKjCf3b67A">
+          <div class="title">勝興車站 A 路線｜Google 地圖</div>
+          <div class="desc">報到地點、停車資訊</div>
+        </a>
+        <a class="card" target="_blank" href="https://maps.app.goo.gl/5GkjQrDC3bycsxvw6">
+          <div class="title">青松自在｜Google 地圖</div>
+          <div class="desc">用餐地點、營業資訊</div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <div class="card">
+        <div class="grid two">
+          <div>
+            <strong>備註</strong>
+            <p class="desc">以上時間點以現場實際狀況為主。個別活動已提供一鍵加入行事曆（Google/ICS），可於行事曆再調整時長與備註。</p>
+          </div>
+          <div>
+            <strong>分享</strong>
+            <p class="desc">建議以 <em>「加到主畫面」</em> 的方式儲存手機捷徑，或使用上方「下載 PDF」離線查看。</p>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:16px">© 2025 苗栗兩日遊行程頁 · 手作｜鐵道｜美食</p>
+    </footer>
+  </main>
+
+  <script>
+    // 平滑捲動
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href').slice(1);
+        const el=document.getElementById(id);
+        if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'});}
+      })
+    })
+
+    // === 行事曆資料 ===
+    const tzOffset = 8; // Asia/Taipei UTC+8，無夏令時間
+    const events = {
+      yunyeju: {
+        title: '雲也居 | 輕鬆散步',
+        start: '2025-08-17T11:30:00', // 預設 90 分鐘，可在行事曆再調整
+        end:   '2025-08-17T13:00:00',
+        location: '雲也居（見地圖連結）',
+        url: 'https://maps.app.goo.gl/yTURKt4jNVCMydYC9',
+        details: '建議 11:00 先到現場輕鬆晃晃、拍照、找停車。'
+      },
+      zuoye: {
+        title: '卓也小屋 | 手作課程（先做植栽）',
+        start: '2025-08-17T14:00:00',
+        end:   '2025-08-17T15:30:00',
+        location: '卓也小屋',
+        url: 'https://maps.app.goo.gl/G8JSwiNhw5uBDiHv7',
+        details: '請提前 10–15 分鐘報到，衣著以好清洗為主。'
+      },
+      railbike: {
+        title: '勝興車站 A 路線｜鐵道自行車',
+        start: '2025-08-18T11:20:00',
+        end:   '2025-08-18T12:30:00',
+        location: '勝興車站（A 路線）',
+        url: 'https://maps.app.goo.gl/6RV24sLnKjCf3b67A',
+        details: '10:50 先到場報到完成安全說明；沿線綠意與隧道很好拍，注意車距與煞車。'
+      },
+      qingsong: {
+        title: '青松自在｜午餐',
+        start: '2025-08-18T13:00:00',
+        end:   '2025-08-18T14:00:00',
+        location: '青松自在',
+        url: 'https://maps.app.goo.gl/5GkjQrDC3bycsxvw6',
+        details: '騎完鐵道自行車直接前往用餐，分享照片補充能量。'
+      }
+    };
+
+    function toGCalDate(dt){
+      // 轉成 YYYYMMDDTHHmmssZ（UTC）
+      const d = new Date(dt);
+      const utc = new Date(d.getTime() - tzOffset*60*60*1000); // 台灣時間 -8h = UTC
+      const pad = n => String(n).padStart(2,'0');
+      const YYYY = utc.getUTCFullYear();
+      const MM = pad(utc.getUTCMonth()+1);
+      const DD = pad(utc.getUTCDate());
+      const hh = pad(utc.getUTCHours());
+      const mm = pad(utc.getUTCMinutes());
+      const ss = pad(utc.getUTCSeconds());
+      return `${YYYY}${MM}${DD}T${hh}${mm}${ss}Z`;
+    }
+
+    function gcalUrl(e){
+      const dates = `${toGCalDate(e.start)}/${toGCalDate(e.end)}`;
+      const params = new URLSearchParams({
+        action:'TEMPLATE',
+        text: e.title,
+        dates,
+        details: `${e.details}\n\n頁面：${location.href}\n地圖：${e.url}`,
+        location: e.location,
+        ctz: 'Asia/Taipei'
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function icsFor(evts){
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Miaoli Trip//CN',
+        'CALSCALE:GREGORIAN'
+      ];
+      const pad = n => String(n).padStart(2,'0');
+      const toICSUTC = dt => {
+        const d = new Date(dt);
+        const utc = new Date(d.getTime() - tzOffset*60*60*1000);
+        const YYYY = utc.getUTCFullYear();
+        const MM = pad(utc.getUTCMonth()+1);
+        const DD = pad(utc.getUTCDate());
+        const hh = pad(utc.getUTCHours());
+        const mm = pad(utc.getUTCMinutes());
+        const ss = pad(utc.getUTCSeconds());
+        return `${YYYY}${MM}${DD}T${hh}${mm}${ss}Z`;
+      };
+      const stamp = toICSUTC(new Date());
+      evts.forEach(e=>{
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}@miaoli-trip`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART:${toICSUTC(e.start)}`);
+        lines.push(`DTEND:${toICSUTC(e.end)}`);
+        lines.push(`SUMMARY:${e.title}`);
+        lines.push(`DESCRIPTION:${e.details}\\n\\n頁面：${location.href}\\n地圖：${e.url}`);
+        lines.push(`LOCATION:${e.location}`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    function download(filename, text){
+      const blob = new Blob([text], {type:'text/calendar;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    }
+
+    // 事件按鈕（委派，動態/靜態都支援）
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-gcal], [data-ics]');
+      if(!btn) return;
+      e.preventDefault();
+      const key = btn.getAttribute('data-gcal') || btn.getAttribute('data-ics');
+      const ev = events[key];
+      if(!ev){ console.warn('找不到事件：', key); return; }
+      if(btn.hasAttribute('data-gcal')){
+        window.open(gcalUrl(ev), '_blank');
+      }else{
+        download(`${key}.ics`, icsFor([ev]));
+      }
+    });
+
+
+    // 整趟行程
+    document.getElementById('addAllGCal').addEventListener('click', e=>{
+      e.preventDefault();
+      // Google 不支援一次建立多事件，因此依序開新分頁（3–4 個）
+      const keys = ['yunyeju','zuoye','railbike','qingsong'];
+      keys.forEach(k=>window.open(gcalUrl(events[k]), '_blank'));
+    });
+    document.getElementById('downloadAllICS').addEventListener('click', e=>{
+      e.preventDefault();
+      const keys = ['yunyeju','zuoye','railbike','qingsong'];
+      download('MiaoliTrip_2025-08-17_18.ics', icsFor(keys.map(k=>events[k])));
+    });
+
+    // 列印 / 另存 PDF
+    document.getElementById('printPage').addEventListener('click', e=>{
+      e.preventDefault();
+      window.print();
+    });
+    
+    // ===== 使用者自訂活動：渲染、儲存、載入 =====
+    const customKey = 'customEventsV1';
+    
+    function createId(){
+      return 'c_' + Math.random().toString(36).slice(2,10);
+    }
+    
+    function appendCardToTimeline(day, key, data){
+      const tl = document.querySelector(day === 'd1' ? '#d1 .timeline' : '#d2 .timeline');
+      if(!tl) return;
+      const timeLabel = formatTimeRange(data.start, data.end);
+      const imgHTML = data.img ? `<figure style="margin:10px 0 0">
+            <img loading="lazy" src="${data.img}" alt="${escapeHtml(data.title)}" style="width:100%;border-radius:12px;display:block">
+            <figcaption style="color:#9fb3e0;font-size:13px;margin-top:6px">自訂活動示意</figcaption>
+          </figure>` : '';
+      const descHTML = data.details ? `<ul class="desc" style="margin-top:10px"><li>${escapeHtml(data.details)}</li></ul>` : '';
+      const card = document.createElement('div');
+      card.className = 'tl-item card';
+      card.innerHTML = `
+        <div class="dot" style="top:22px"></div>
+        <div class="time">${timeLabel}</div>
+        <div class="title">${escapeHtml(data.title)}</div>
+        ${imgHTML}
+        ${descHTML}
+        <div class="meta">
+          <span class="chip">自訂</span>
+        </div>
+        <div class="buttons">
+          ${data.url ? `<a class="btn" target="_blank" href="${data.url}">🗺️ 地圖 / 導航</a>` : ''}
+          <a class="btn" data-gcal="${key}" href="#">📅 加到 Google</a>
+          <a class="btn secondary" data-ics="${key}" href="#">🗓️ 下載 ICS</a>
+        </div>`;
+      tl.appendChild(card);
+    }
+    
+    function escapeHtml(s){
+      return String(s||'').replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    }
+    
+    function formatTimeRange(start, end){
+      const s = new Date(start); const e = new Date(end);
+      const pad = n=>String(n).padStart(2,'0');
+      const sameDay = s.toDateString() === e.toDateString();
+      const sStr = `${pad(s.getHours())}:${pad(s.getMinutes())}`;
+      const eStr = `${pad(e.getHours())}:${pad(e.getMinutes())}`;
+      return sameDay ? `${sStr} – ${eStr}` : `${s.toLocaleDateString()} ${sStr} – ${e.toLocaleDateString()} ${eStr}`;
+    }
+    
+    function saveCustomList(list){
+      localStorage.setItem(customKey, JSON.stringify(list));
+    }
+    function loadCustomList(){
+      try{ return JSON.parse(localStorage.getItem(customKey) || '[]'); }catch{ return []; }
+    }
+    
+    function upsertEvent(key, data){ events[key] = data; }
+    
+    function renderAllCustom(){
+      const list = loadCustomList();
+      list.forEach(item=>{
+        upsertEvent(item.key, item.data);
+        appendCardToTimeline(item.day, item.key, item.data);
+      });
+    }
+    
+    document.getElementById('customForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const day = document.getElementById('cf-day').value;   
+      const start = document.getElementById('cf-start').value; 
+      const end = document.getElementById('cf-end').value; 
+      const title = document.getElementById('cf-title').value.trim();
+      const locationTxt = document.getElementById('cf-location').value.trim();
+      const url = document.getElementById('cf-map').value.trim();
+      const img = document.getElementById('cf-img').value.trim();
+      const details = document.getElementById('cf-desc').value.trim();
+    
+      if(!title){ alert('請輸入標題'); return; }
+      if(!start || !end){ alert('請輸入開始/結束時間'); return; }
+    
+      const key = createId();
+      const data = { title, start, end, location: locationTxt || title, url, details, img };
+    
+      // 寫入全域 events，供 ICS/Google 使用
+      upsertEvent(key, data);
+      // 插到畫面
+      appendCardToTimeline(day, key, data);
+      // 存 localStorage
+      const list = loadCustomList();
+      list.push({day, key, data});
+      saveCustomList(list);
+    
+      // 清掉標題與說明，時間往後一小時方便連續新增
+      const s = new Date(start); const e2 = new Date(end);
+      s.setHours(s.getHours()+1); e2.setHours(e2.getHours()+1);
+      document.getElementById('cf-title').value='';
+      document.getElementById('cf-desc').value='';
+      document.getElementById('cf-start').value = s.toISOString().slice(0,16);
+      document.getElementById('cf-end').value = e2.toISOString().slice(0,16);
+    });
+    
+    // 初始渲染自訂活動
+    renderAllCustom();
+
+  </script>
+</body>
+</html>
